@@ -23,14 +23,17 @@ li{padding:6px 0}
 li a,li .t{display:flex;gap:24px;padding:4px 0}
 .d{color:#fff;opacity:.55;font-variant-numeric:tabular-nums;flex:none;white-space:nowrap}
 .d{width:10ch}
-.x{padding:12px 0 32px calc(10ch + 24px)}
-.x[hidden]{display:none}
+.x{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s ease,opacity .5s ease}
+.x.on{grid-template-rows:1fr;opacity:1}
+.x>div{overflow:hidden}
+.x>div>div{padding:12px 0 32px calc(10ch + 24px)}
+@media(prefers-reduced-motion:reduce){.x{transition:none}}
 .x p{white-space:pre-line;max-width:60ch;opacity:.8;margin:0 0 24px}
 .x img{display:block;max-width:100%;max-height:90vh;width:auto;margin:0 0 24px;background:#111}
 .v{position:relative;width:100%;max-width:1100px;aspect-ratio:16/9;margin:0 0 24px;background:#111}
 .v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 a.open{text-decoration:underline;text-underline-offset:3px}
-@media(max-width:600px){.x{padding-left:0}}
+@media(max-width:600px){.x>div>div{padding-left:0}}
 footer{padding:80px clamp(16px,4vw,40px) 40px;text-align:center}
 .c{white-space:pre-line;max-width:46ch;margin:0 auto 40px;opacity:.85}
 footer .l{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:0 0 24px}
@@ -54,16 +57,17 @@ const has=x=>(x.images||[]).length||yt(x.link)||String(x.text||'').trim();
 function toggle(slug,show){
   const a=m.querySelector(`a[data-s="${CSS.escape(slug)}"]`);if(!a)return;
   const x=a.nextElementSibling,p=projects.find(q=>q.slug===slug);
-  const open=show??x.hidden;
-  if(open){x.innerHTML=body(p);x.hidden=false;a.classList.add('open');a.setAttribute('aria-expanded','true');history.replaceState(null,'','#'+encodeURIComponent(slug))}
-  else{x.hidden=true;x.innerHTML='';a.classList.remove('open');a.setAttribute('aria-expanded','false');if(location.hash.slice(1)===encodeURIComponent(slug))history.replaceState(null,'',location.pathname+location.search)}
+  const open=show??!x.classList.contains('on');
+  clearTimeout(x._t);
+  if(open){if(!x.classList.contains('on'))x.innerHTML=`<div><div>${body(p)}</div></div>`;x.offsetHeight;x.classList.add('on');a.classList.add('open');a.setAttribute('aria-expanded','true');history.replaceState(null,'','#'+encodeURIComponent(slug))}
+  else{x.classList.remove('on');x._t=setTimeout(()=>{x.innerHTML=''},550);a.classList.remove('open');a.setAttribute('aria-expanded','false');if(location.hash.slice(1)===encodeURIComponent(slug))history.replaceState(null,'',location.pathname+location.search)}
   return a;
 }
 function render(){
   document.title=site.name||'';
   m.innerHTML=`<ul>${projects.map(x=>{const inner=`<span class="d">${esc(fmt(x.date))}</span><span>${esc(x.title)}</span>`;
     if(safe(x.link)&&!yt(x.link))return `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${inner}</a></li>`;
-    if(has(x))return `<li><a href="#${encodeURIComponent(x.slug)}" data-s="${esc(x.slug)}" aria-expanded="false">${inner}</a><div class="x" hidden></div></li>`;
+    if(has(x))return `<li><a href="#${encodeURIComponent(x.slug)}" data-s="${esc(x.slug)}" aria-expanded="false">${inner}</a><div class="x"></div></li>`;
     return `<li><div class="t">${inner}</div></li>`;}).join('')}</ul>`;
   const h=decodeURIComponent(location.hash.slice(1));
   if(h){const a=toggle(h,true);if(a)a.scrollIntoView()}
