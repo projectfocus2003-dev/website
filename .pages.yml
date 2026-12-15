@@ -18,6 +18,7 @@ content:
           - { name: slug, label: "Kurzname für Link (nur Kleinbuchstaben, Bindestriche)", type: string, required: true }
           - { name: date, label: Datum, type: date }
           - { name: text, label: Beschreibung, type: text }
+          - { name: link, label: "Externer Link (optional, z. B. YouTube). Wenn ausgefüllt, öffnet der Eintrag diesen Link statt der Projektseite", type: string }
           - { name: images, label: Bilder, type: image, list: true }
   - name: site
     label: Allgemein
@@ -28,3 +29,10 @@ content:
       - { name: name, label: Name, type: string }
       - { name: concept, label: Konzepttext, type: text }
       - { name: email, label: E-Mail, type: string }
+      - name: links
+        label: Links (unten auf der Seite)
+        type: object
+        list: true
+        fields:
+          - { name: label, label: "Anzeigetext (z. B. Instagram)", type: string }
+          - { name: url, label: "Adresse (mit https://)", type: string }

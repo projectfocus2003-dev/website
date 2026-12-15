@@ -29,17 +29,19 @@ li a{display:flex;gap:24px;padding:4px 0}
 .back{display:inline-block;margin-bottom:32px;opacity:.7}
 footer{padding:80px clamp(16px,4vw,40px) 40px;text-align:center}
 .c{white-space:pre-line;max-width:46ch;margin:0 auto 40px;opacity:.85}
+footer .l{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:0 0 24px}
 small{opacity:.4;font-size:12px}
 </style>
 </head>
 <body>
 <header><a href="#" id="name">Platzhalter Studio</a><a id="mail" href="#"></a></header>
 <main id="m"></main>
-<footer><div class="c" id="concept"></div><small id="copy"></small></footer>
+<footer><div class="c" id="concept"></div><nav class="l" id="links"></nav><small id="copy"></small></footer>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=d=>{const [y,m,t]=String(d||'').split('-');return y?`${t}.${m}.${y}`:''};
+const safe=u=>/^https?:\/\//i.test(String(u||'').trim());
 let site={},projects=[];
 const m=document.getElementById('m');
 function render(){
@@ -51,7 +53,7 @@ function render(){
     window.scrollTo(0,0);
   }else{
     document.title=site.name||'';
-    m.innerHTML=`<ul>${projects.map(x=>`<li><a href="#${encodeURIComponent(x.slug)}"><span class="d">${esc(fmt(x.date))}</span><span>${esc(x.title)}</span></a></li>`).join('')}</ul>`;
+    m.innerHTML=`<ul>${projects.map(x=>`<li><a ${safe(x.link)?`href="${esc(x.link)}" target="_blank" rel="noopener"`:`href="#${encodeURIComponent(x.slug)}"`}><span class="d">${esc(fmt(x.date))}</span><span>${esc(x.title)}</span></a></li>`).join('')}</ul>`;
   }
 }
 Promise.all([fetch('content/site.json').then(r=>r.json()),fetch('content/projects.json').then(r=>r.json())]).then(([s,p])=>{
@@ -60,6 +62,7 @@ Promise.all([fetch('content/site.json').then(r=>r.json()),fetch('content/project
   document.getElementById('concept').textContent=s.concept||'';
   const mail=document.getElementById('mail');
   if(s.email){mail.textContent=s.email;mail.href='mailto:'+s.email}
+  document.getElementById('links').innerHTML=(s.links||[]).filter(l=>safe(l.url)).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label||l.url)}</a>`).join('');
   document.getElementById('copy').textContent=`© ${new Date().getFullYear()} ${s.name||''}`;
   render();
 }).catch(()=>{m.textContent='Inhalte konnten nicht geladen werden.'});
