@@ -24,7 +24,7 @@ li a,li .t{display:flex;gap:24px;padding:4px 0}
 .d{color:#fff;opacity:.55;font-variant-numeric:tabular-nums;flex:none;white-space:nowrap}
 .p h1{font-size:15px;font-weight:700;margin:0}
 .p .d{display:block;margin:4px 0 16px;width:auto}
-.p p{max-width:60ch;opacity:.8;margin:0 0 40px}
+.p p{white-space:pre-line;max-width:60ch;opacity:.8;margin:0 0 40px}
 .p img{display:block;max-width:100%;max-height:90vh;width:auto;margin:0 0 40px;background:#111}
 .v{position:relative;width:100%;max-width:1100px;aspect-ratio:16/9;margin:0 0 40px;background:#111}
 .v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -58,7 +58,7 @@ function render(){
     document.title=site.name||'';
     m.innerHTML=`<ul>${projects.map(x=>{const inner=`<span class="d">${esc(fmt(x.date))}</span><span>${esc(x.title)}</span>`;
       if(safe(x.link)&&!yt(x.link))return `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${inner}</a></li>`;
-      if((x.images||[]).length||yt(x.link))return `<li><a href="#${encodeURIComponent(x.slug)}">${inner}</a></li>`;
+      if((x.images||[]).length||yt(x.link)||String(x.text||'').trim())return `<li><a href="#${encodeURIComponent(x.slug)}">${inner}</a></li>`;
       return `<li><div class="t">${inner}</div></li>`;}).join('')}</ul>`;
   }
 }
