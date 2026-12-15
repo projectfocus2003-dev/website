@@ -6,10 +6,12 @@
 <title>Platzhalter Studio</title>
 <meta name="claude:search" content="Minimalistische, komplett schwarze Portfolio-Website für Konzeptfotografie. Eine Liste von Projekten mit Datum und Titel in weißer Schrift; ein Klick öffnet das Projekt mit seinen Bildern. Unten steht zentriert ein kurzer Konzepttext.">
 <style>
+@font-face{font-family:"EB Garamond";src:url(fonts/eb-garamond-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(fonts/eb-garamond-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{background:#000;color:#fff}
-body{margin:0;font:13px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;overflow-x:clip}
+body{margin:0;font:15px/1.5 "EB Garamond",Garamond,Georgia,serif;min-height:100vh;display:flex;flex-direction:column;overflow-x:clip}
 a{color:#fff;text-decoration:none}
 a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:3px}
 a:focus-visible{outline:1px solid #fff;outline-offset:3px}
@@ -20,7 +22,7 @@ ul{list-style:none;margin:0;padding:0;max-width:900px}
 li{padding:6px 0}
 li a{display:flex;gap:24px;padding:4px 0}
 .d{color:#fff;opacity:.55;font-variant-numeric:tabular-nums;flex:none;white-space:nowrap}
-.p h1{font-size:13px;font-weight:700;margin:0}
+.p h1{font-size:15px;font-weight:700;margin:0}
 .p .d{display:block;margin:4px 0 16px;width:auto}
 .p p{max-width:60ch;opacity:.8;margin:0 0 40px}
 .p img{display:block;max-width:100%;max-height:90vh;width:auto;margin:0 0 40px;background:#111}
