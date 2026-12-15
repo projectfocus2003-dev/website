@@ -18,7 +18,7 @@ content:
           - { name: slug, label: "Kurzname für Link (optional, wird sonst aus dem Titel erzeugt)", type: string }
           - { name: date, label: Datum, type: date }
           - { name: text, label: Beschreibung, type: text }
-          - { name: link, label: "Externer Link (optional, z. B. YouTube). Wenn ausgefüllt, öffnet der Eintrag diesen Link statt der Projektseite", type: string }
+          - { name: link, label: "Link (optional). YouTube-Link = Video wird auf der Projektseite abgespielt. Anderer Link = Eintrag öffnet diese Seite", type: string }
           - { name: images, label: Bilder, type: image, list: true }
   - name: site
     label: Allgemein
