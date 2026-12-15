@@ -20,7 +20,7 @@ header a{font-weight:700}
 main{flex:1;padding:40px clamp(16px,4vw,40px)}
 ul{list-style:none;margin:0;padding:0;max-width:900px}
 li{padding:6px 0}
-li a{display:flex;gap:24px;padding:4px 0}
+li a,li .t{display:flex;gap:24px;padding:4px 0}
 .d{color:#fff;opacity:.55;font-variant-numeric:tabular-nums;flex:none;white-space:nowrap}
 .p h1{font-size:15px;font-weight:700;margin:0}
 .p .d{display:block;margin:4px 0 16px;width:auto}
@@ -53,7 +53,10 @@ function render(){
     window.scrollTo(0,0);
   }else{
     document.title=site.name||'';
-    m.innerHTML=`<ul>${projects.map(x=>`<li><a ${safe(x.link)?`href="${esc(x.link)}" target="_blank" rel="noopener"`:`href="#${encodeURIComponent(x.slug)}"`}><span class="d">${esc(fmt(x.date))}</span><span>${esc(x.title)}</span></a></li>`).join('')}</ul>`;
+    m.innerHTML=`<ul>${projects.map(x=>{const inner=`<span class="d">${esc(fmt(x.date))}</span><span>${esc(x.title)}</span>`;
+      if(safe(x.link))return `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${inner}</a></li>`;
+      if((x.images||[]).length)return `<li><a href="#${encodeURIComponent(x.slug)}">${inner}</a></li>`;
+      return `<li><div class="t">${inner}</div></li>`;}).join('')}</ul>`;
   }
 }
 Promise.all([fetch('content/site.json').then(r=>r.json()),fetch('content/projects.json').then(r=>r.json())]).then(([s,p])=>{
