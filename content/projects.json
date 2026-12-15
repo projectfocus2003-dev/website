@@ -1,12 +1,6 @@
 {
   "projects": [
     {
-      "title": "Fokus",
-      "slug": "fokus",
-      "date": "2026-09-04",
-      "text": "Platzhalter: kurze Beschreibung des Projekts."
-    },
-    {
       "title": "Stille",
       "slug": "stille",
       "date": "2022-11-20",
