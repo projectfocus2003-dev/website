@@ -61,6 +61,8 @@ function render(){
 }
 Promise.all([fetch('content/site.json').then(r=>r.json()),fetch('content/projects.json').then(r=>r.json())]).then(([s,p])=>{
   site=s;projects=(p.projects||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const used=new Set();
+  projects.forEach(x=>{let b=String(x.slug||x.title||'projekt').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'projekt';let k=b,i=2;while(used.has(k))k=`${b}-${i++}`;used.add(k);x.slug=k});
   document.getElementById('name').textContent=s.name||'';
   document.getElementById('concept').textContent=s.concept||'';
   const mail=document.getElementById('mail');

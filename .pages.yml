@@ -15,7 +15,7 @@ content:
         list: true
         fields:
           - { name: title, label: Titel, type: string, required: true }
-          - { name: slug, label: "Kurzname für Link (nur Kleinbuchstaben, Bindestriche)", type: string, required: true }
+          - { name: slug, label: "Kurzname für Link (optional, wird sonst aus dem Titel erzeugt)", type: string }
           - { name: date, label: Datum, type: date }
           - { name: text, label: Beschreibung, type: text }
           - { name: link, label: "Externer Link (optional, z. B. YouTube). Wenn ausgefüllt, öffnet der Eintrag diesen Link statt der Projektseite", type: string }
