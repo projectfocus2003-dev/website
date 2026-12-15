@@ -1,32 +1,48 @@
 {
   "projects": [
     {
-      "slug": "stille",
       "title": "Stille",
+      "slug": "stille",
       "date": "2026-11-20",
       "text": "Platzhalter: kurze Beschreibung des Projekts.",
-      "images": ["images/platzhalter-1-1.svg", "images/platzhalter-1-2.svg", "images/platzhalter-1-3.svg"]
+      "images": [
+        "images/platzhalter-1-1.svg",
+        "images/platzhalter-1-2.svg",
+        "images/platzhalter-1-3.svg"
+      ]
     },
     {
+      "title": "Fokus",
       "slug": "ohne-bildschirm",
-      "title": "Ohne Bildschirm",
       "date": "2026-09-04",
       "text": "Platzhalter: kurze Beschreibung des Projekts.",
-      "images": ["images/platzhalter-2-1.svg", "images/platzhalter-2-2.svg", "images/platzhalter-2-3.svg"]
+      "images": [
+        "images/platzhalter-2-1.svg",
+        "images/platzhalter-2-2.svg",
+        "images/platzhalter-2-3.svg"
+      ]
     },
     {
-      "slug": "hier-und-jetzt",
       "title": "Hier und Jetzt",
+      "slug": "hier-und-jetzt",
       "date": "2026-06-12",
       "text": "Platzhalter: kurze Beschreibung des Projekts.",
-      "images": ["images/platzhalter-3-1.svg", "images/platzhalter-3-2.svg", "images/platzhalter-3-3.svg"]
+      "images": [
+        "images/platzhalter-3-1.svg",
+        "images/platzhalter-3-2.svg",
+        "images/platzhalter-3-3.svg"
+      ]
     },
     {
-      "slug": "fokus",
       "title": "Fokus",
+      "slug": "fokus",
       "date": "2026-02-27",
       "text": "Platzhalter: kurze Beschreibung des Projekts.",
-      "images": ["images/platzhalter-4-1.svg", "images/platzhalter-4-2.svg", "images/platzhalter-4-3.svg"]
+      "images": [
+        "images/platzhalter-4-1.svg",
+        "images/platzhalter-4-2.svg",
+        "images/platzhalter-4-3.svg"
+      ]
     }
   ]
 }
