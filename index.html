@@ -37,7 +37,7 @@ small{opacity:.4;font-size:12px}
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=d=>{const [y,m,t]=String(d||'').split('-');return y?`${y.slice(2)}-${m}-${t}`:''};
+const fmt=d=>{const [y,m,t]=String(d||'').split('-');return y?`${t}.${m}.${y}`:''};
 let site={},projects=[];
 const m=document.getElementById('m');
 function render(){
