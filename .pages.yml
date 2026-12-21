@@ -36,3 +36,11 @@ content:
         fields:
           - { name: label, label: "Anzeigetext (z. B. Instagram)", type: string }
           - { name: url, label: "Adresse (mit https://)", type: string }
+  - name: rechtliches
+    label: Impressum & Datenschutz
+    type: file
+    path: content/rechtliches.json
+    format: json
+    fields:
+      - { name: impressum, label: "Impressum (Zeile mit ## am Anfang = Überschrift, Leerzeile = neuer Absatz)", type: text }
+      - { name: datenschutz, label: "Datenschutzerklärung (Zeile mit ## am Anfang = Überschrift, Leerzeile = neuer Absatz)", type: text }
