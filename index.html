@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Platzhalter Studio</title>
 <meta name="claude:search" content="Minimalistische, komplett schwarze Portfolio-Website für Konzeptfotografie. Eine Liste von Projekten mit Datum und Titel in weißer Schrift; ein Klick öffnet das Projekt mit seinen Bildern. Unten steht zentriert ein kurzer Konzepttext.">
 <style>
@@ -35,6 +38,7 @@ li a,li .t{display:flex;gap:24px;padding:4px 0}
 a.open{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){.x>div>div{padding-left:0}}
 footer{padding:80px clamp(16px,4vw,40px) 40px;text-align:center}
+.logo{display:block;width:160px;aspect-ratio:459.6/118.9;margin:0 auto 32px;background:currentColor;-webkit-mask:url(logo/wortmarke.svg) center/contain no-repeat;mask:url(logo/wortmarke.svg) center/contain no-repeat}
 .c{white-space:pre-line;max-width:46ch;margin:0 auto 40px;opacity:.85}
 footer .l{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:0 0 24px}
 small{opacity:.4;font-size:12px}
@@ -43,7 +47,7 @@ small{opacity:.4;font-size:12px}
 <body>
 <header><a href="#" id="name">Platzhalter Studio</a><a id="mail" href="#"></a></header>
 <main id="m"></main>
-<footer><div class="c" id="concept"></div><nav class="l" id="links"></nav><small id="copy"></small></footer>
+<footer><div class="logo" role="img" aria-label="fpCulture"></div><div class="c" id="concept"></div><nav class="l" id="links"></nav><small id="copy"></small></footer>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
