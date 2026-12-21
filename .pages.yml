@@ -28,6 +28,7 @@ content:
     fields:
       - { name: name, label: Name, type: string }
       - { name: concept, label: Konzepttext, type: text }
+      - { name: description, label: "Beschreibung für Google & Co. (optional, 1 bis 2 Sätze; leer = Konzepttext)", type: text }
       - { name: email, label: E-Mail, type: string }
       - name: links
         label: Links (unten auf der Seite)
