@@ -38,7 +38,6 @@ li a,li .t{display:flex;gap:24px;padding:4px 0}
 a.open{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){.x>div>div{padding-left:0}}
 footer{padding:80px clamp(16px,4vw,40px) 40px;text-align:center}
-.logo{display:block;width:64px;aspect-ratio:1;margin:0 auto 32px;background:currentColor;-webkit-mask:url(logo/symbol.svg) center/contain no-repeat;mask:url(logo/symbol.svg) center/contain no-repeat}
 .c{white-space:pre-line;max-width:46ch;margin:0 auto 40px;opacity:.85}
 footer .l{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:0 0 24px}
 small{opacity:.4;font-size:12px}
@@ -48,7 +47,7 @@ small.legal{display:flex;justify-content:center;gap:16px;margin-top:8px}
 <body>
 <header><a href="#" id="name">Platzhalter Studio</a><a id="mail" href="#"></a></header>
 <main id="m"></main>
-<footer><div class="logo" role="img" aria-label="fpCulture"></div><div class="c" id="concept"></div><nav class="l" id="links"></nav><small id="copy"></small><small class="legal"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></small></footer>
+<footer><div class="c" id="concept"></div><nav class="l" id="links"></nav><small id="copy"></small><small class="legal"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></small></footer>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
