@@ -1,5 +1,11 @@
 {
   "name": "fpCulture",
   "concept": "Willkommen in der Gegenwart",
-  "email": "kontakt@fpculture.de"
+  "email": "kontakt@fpculture.de",
+  "links": [
+    {
+      "label": "TikTok",
+      "url": "https://www.tiktok.com/@freeahmed_"
+    }
+  ]
 }
