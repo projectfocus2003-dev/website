@@ -54,6 +54,10 @@ def safe(u):
     return re.match(r"^https?://", str(u or "").strip(), re.I) is not None
 
 
+def tiktok(u):
+    return re.match(r"^https?://([\w-]+\.)*tiktok\.com(/|$)", str(u or "").strip(), re.I) is not None
+
+
 def yt(u):
     m = re.search(r"(?:youtube\.com/(?:watch\?(?:.*&)?v=|shorts/|embed/|live/)|youtu\.be/)([\w-]{11})", str(u or ""))
     return m.group(1) if m else ""
@@ -143,6 +147,14 @@ def head_tags(site, url):
     return "\n".join(tags) + "\n"
 
 
+def social_link(l):
+    url, label = l.get("url"), l.get("label")
+    if tiktok(url):
+        return (f'<a class="tt" href="{esc(url)}" target="_blank" rel="noopener" '
+                f'aria-label="{esc(label or "TikTok")}"></a>')
+    return f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(label or url)}</a>'
+
+
 # --- Bauen -------------------------------------------------------------------
 
 def main():
@@ -178,8 +190,7 @@ def main():
             warn("E-Mail-Feld nicht gefunden, übersprungen")
     page = fill(page, element("main", "m"), project_list(projects), "Projektliste")
     page = fill(page, element("div", "concept"), esc(site.get("concept")), "Konzepttext")
-    links = "".join(f'<a href="{esc(l.get("url"))}" target="_blank" rel="noopener">{esc(l.get("label") or l.get("url"))}</a>'
-                    for l in (site.get("links") or []) if safe(l.get("url")))
+    links = "".join(social_link(l) for l in (site.get("links") or []) if safe(l.get("url")))
     page = fill(page, element("nav", "links"), links, "Links")
     page = fill(page, element("small", "copy"), f"© {datetime.date.today().year} {esc(name)}", "Copyright")
     p.write_text(page, encoding="utf-8")

@@ -39,6 +39,10 @@ a.open{text-decoration:underline;text-underline-offset:3px}
 footer{padding:80px clamp(16px,4vw,40px) 40px;text-align:center}
 .c{white-space:pre-line;max-width:46ch;margin:0 auto 40px;opacity:.85}
 footer .l{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:0 0 24px}
+footer .l{align-items:center}
+.tt{display:block;padding:12px;margin:-12px;opacity:.55}
+.tt:hover,.tt:focus-visible{opacity:1}
+.tt::before{content:"";display:block;width:16px;height:16px;background:currentColor;-webkit-mask:url(icons/tiktok.svg) center/contain no-repeat;mask:url(icons/tiktok.svg) center/contain no-repeat}
 small{opacity:.4;font-size:12px}
 small.legal{display:flex;justify-content:center;gap:16px;margin-top:8px}
 </style>
@@ -52,6 +56,7 @@ small.legal{display:flex;justify-content:center;gap:16px;margin-top:8px}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=d=>{const [y,m,t]=String(d||'').split('-');return y?`${t}.${m}.${y}`:''};
 const safe=u=>/^https?:\/\//i.test(String(u||'').trim());
+const tiktok=u=>/^https?:\/\/([\w-]+\.)*tiktok\.com(\/|$)/i.test(String(u||'').trim());
 const yt=u=>{const m=String(u||'').match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/);return m?m[1]:''};
 let site={},projects=[];
 const m=document.getElementById('m');
@@ -84,7 +89,7 @@ Promise.all([fetch('content/site.json').then(r=>r.json()),fetch('content/project
   document.getElementById('concept').textContent=s.concept||'';
   const mail=document.getElementById('mail');
   if(s.email){mail.textContent=s.email;mail.href='mailto:'+s.email}
-  document.getElementById('links').innerHTML=(s.links||[]).filter(l=>safe(l.url)).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label||l.url)}</a>`).join('');
+  document.getElementById('links').innerHTML=(s.links||[]).filter(l=>safe(l.url)).map(l=>tiktok(l.url)?`<a class="tt" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="${esc(l.label||'TikTok')}"></a>`:`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label||l.url)}</a>`).join('');
   document.getElementById('copy').textContent=`© ${new Date().getFullYear()} ${s.name||''}`;
   render();
 }).catch(()=>{m.textContent='Inhalte konnten nicht geladen werden.'});
