@@ -31,7 +31,7 @@ content:
       - { name: description, label: "Beschreibung für Google & Co. (optional, 1 bis 2 Sätze; leer = Konzepttext)", type: text }
       - { name: email, label: E-Mail, type: string }
       - name: links
-        label: Links (unten auf der Seite)
+        label: "Links (unten auf der Seite; TikTok-Links erscheinen als kleines Symbol)"
         type: object
         list: true
         fields:
