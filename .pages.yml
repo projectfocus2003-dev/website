@@ -26,7 +26,8 @@ content:
     path: content/site.json
     format: json
     fields:
-      - { name: offline, label: "Website offline nehmen (an = Besucher sehen nur den Namen und \"Zurzeit offline\")", type: boolean }
+      - { name: offline, label: "Website offline nehmen (an = Besucher sehen nur den Namen und den Offline-Text)", type: boolean }
+      - { name: offline_text, label: "Offline-Text (nur sichtbar, solange die Website offline ist)", type: text }
       - { name: name, label: Name, type: string }
       - { name: concept, label: Konzepttext, type: text }
       - { name: description, label: "Beschreibung für Google & Co. (optional, 1 bis 2 Sätze; leer = Konzepttext)", type: text }

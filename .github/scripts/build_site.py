@@ -12,7 +12,8 @@ einem eigenen Ordner (Standard: _site), der dann veröffentlicht wird.
 Das JavaScript der Seite funktioniert weiter wie bisher.
 
 Offline-Schalter: Steht in content/site.json "offline": true (im Editor unter
-"Allgemein"), wird nur eine schlichte Seite mit dem Namen veröffentlicht.
+"Allgemein"), wird nur eine schlichte Seite mit dem Namen und dem
+"offline_text" veröffentlicht.
 Projekte, Bilder, Texte und Links fehlen dann ganz im Ergebnis. Impressum und
 Datenschutz bleiben erreichbar.
 
@@ -30,7 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "_site").resolve()
 SKIP = {".git", ".github", "_site", ".pages.yml", "README.md"}
-OFFLINE_TEXT = "Zurzeit offline"
+OFFLINE_TEXT = "Bald wieder online."  # falls "offline_text" im Editor leer ist
 
 
 def warn(msg):
@@ -164,6 +165,7 @@ def social_link(l):
 def go_offline(site):
     """Entfernt alle Inhalte aus dem Ergebnis, nur Name und Rechtliches bleiben."""
     name = str(site.get("name") or "")
+    text = str(site.get("offline_text") or "").strip() or OFFLINE_TEXT
     shutil.rmtree(OUT / "images", ignore_errors=True)
     (OUT / "content" / "projects.json").unlink(missing_ok=True)
     # rechtliches.js liest den Namen aus site.json, mehr wird nicht gebraucht
@@ -176,7 +178,7 @@ def go_offline(site):
     page = page.replace("</head>", '<meta name="robots" content="noindex">\n</head>', 1)
     page = re.sub(r"<script\b.*?</script>\n?", "", page, flags=re.S)
     page = fill(page, element("a", "name"), esc(name), "Name (Kopfzeile)")
-    page = fill(page, element("main", "m"), f"<p>{OFFLINE_TEXT}</p>", "Offline-Text")
+    page = fill(page, element("main", "m"), f'<p style="white-space:pre-line;max-width:60ch;margin:0">{esc(text)}</p>', "Offline-Text")
     page = page.replace('<a id="mail" href="#"></a>', "", 1)
     page = page.replace('<div class="c" id="concept"></div><nav class="l" id="links"></nav>', "", 1)
     page = fill(page, element("small", "copy"), f"© {datetime.date.today().year} {esc(name)}", "Copyright")
