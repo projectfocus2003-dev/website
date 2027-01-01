@@ -11,6 +11,12 @@ Die Originaldateien im Repository bleiben unverändert; das Ergebnis landet in
 einem eigenen Ordner (Standard: _site), der dann veröffentlicht wird.
 Das JavaScript der Seite funktioniert weiter wie bisher.
 
+Offline-Schalter: Steht in content/site.json "offline": true (im Editor unter
+"Allgemein"), wird nur eine schlichte Seite mit dem Namen und dem
+"offline_text" veröffentlicht.
+Projekte, Bilder, Texte und Links fehlen dann ganz im Ergebnis. Impressum und
+Datenschutz bleiben erreichbar.
+
 Aufruf: python3 .github/scripts/build_site.py [Zielordner]
 """
 import datetime
@@ -25,6 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "_site").resolve()
 SKIP = {".git", ".github", "_site", ".pages.yml", "README.md"}
+OFFLINE_TEXT = "Bald wieder online."  # falls "offline_text" im Editor leer ist
 
 
 def warn(msg):
@@ -155,10 +162,38 @@ def social_link(l):
     return f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(label or url)}</a>'
 
 
+def go_offline(site):
+    """Entfernt alle Inhalte aus dem Ergebnis, nur Name und Rechtliches bleiben."""
+    name = str(site.get("name") or "")
+    text = str(site.get("offline_text") or "").strip() or OFFLINE_TEXT
+    shutil.rmtree(OUT / "images", ignore_errors=True)
+    (OUT / "content" / "projects.json").unlink(missing_ok=True)
+    # rechtliches.js liest den Namen aus site.json, mehr wird nicht gebraucht
+    (OUT / "content" / "site.json").write_text(
+        json.dumps({"name": name}, ensure_ascii=False), encoding="utf-8")
+
+    p = OUT / "index.html"
+    page = p.read_text(encoding="utf-8")
+    page = re.sub(r"<title>.*?</title>", lambda m: f"<title>{esc(name)}</title>", page, count=1, flags=re.S)
+    page = page.replace("</head>", '<meta name="robots" content="noindex">\n</head>', 1)
+    page = re.sub(r"<script\b.*?</script>\n?", "", page, flags=re.S)
+    page = fill(page, element("a", "name"), esc(name), "Name (Kopfzeile)")
+    page = fill(page, element("main", "m"), f'<p style="white-space:pre-line;max-width:60ch;margin:0">{esc(text)}</p>', "Offline-Text")
+    page = page.replace('<a id="mail" href="#"></a>', "", 1)
+    page = page.replace('<div class="c" id="concept"></div><nav class="l" id="links"></nav>', "", 1)
+    page = fill(page, element("small", "copy"), f"© {datetime.date.today().year} {esc(name)}", "Copyright")
+    p.write_text(page, encoding="utf-8")
+
+
 # --- Bauen -------------------------------------------------------------------
 
 def main():
-    site = load("site.json", {})
+    site = load("site.json", None)
+    if site is None:
+        # Ohne site.json ist unklar, ob die Seite offline sein soll: lieber nichts
+        # veröffentlichen, dann bleibt der letzte Stand online bzw. offline.
+        sys.exit("content/site.json ist nicht lesbar, es wird nichts veröffentlicht.")
+    offline = site.get("offline") is True
     projects = list(load("projects.json", {}).get("projects") or [])
     legal = load("rechtliches.json", {})
     projects.sort(key=js_date_key, reverse=True)
@@ -176,24 +211,27 @@ def main():
     shutil.copytree(ROOT, OUT, ignore=lambda d, names: [n for n in names if Path(d) == ROOT and n in SKIP])
 
     # Startseite
-    p = OUT / "index.html"
-    page = p.read_text(encoding="utf-8")
-    page = re.sub(r"<title>.*?</title>", f"<title>{esc(name)}</title>", page, count=1, flags=re.S)
-    if base:
-        page = page.replace("</head>", head_tags(site, base) + "</head>", 1)
-    page = fill(page, element("a", "name"), esc(name), "Name (Kopfzeile)")
-    if site.get("email"):
-        mail = str(site["email"])
-        page, n = re.subn(r'<a id="mail" href="#"></a>',
-                          f'<a id="mail" href="mailto:{esc(mail)}">{esc(mail)}</a>', page, count=1)
-        if not n:
-            warn("E-Mail-Feld nicht gefunden, übersprungen")
-    page = fill(page, element("main", "m"), project_list(projects), "Projektliste")
-    page = fill(page, element("div", "concept"), esc(site.get("concept")), "Konzepttext")
-    links = "".join(social_link(l) for l in (site.get("links") or []) if safe(l.get("url")))
-    page = fill(page, element("nav", "links"), links, "Links")
-    page = fill(page, element("small", "copy"), f"© {datetime.date.today().year} {esc(name)}", "Copyright")
-    p.write_text(page, encoding="utf-8")
+    if offline:
+        go_offline(site)
+    else:
+        p = OUT / "index.html"
+        page = p.read_text(encoding="utf-8")
+        page = re.sub(r"<title>.*?</title>", f"<title>{esc(name)}</title>", page, count=1, flags=re.S)
+        if base:
+            page = page.replace("</head>", head_tags(site, base) + "</head>", 1)
+        page = fill(page, element("a", "name"), esc(name), "Name (Kopfzeile)")
+        if site.get("email"):
+            mail = str(site["email"])
+            page, n = re.subn(r'<a id="mail" href="#"></a>',
+                              f'<a id="mail" href="mailto:{esc(mail)}">{esc(mail)}</a>', page, count=1)
+            if not n:
+                warn("E-Mail-Feld nicht gefunden, übersprungen")
+        page = fill(page, element("main", "m"), project_list(projects), "Projektliste")
+        page = fill(page, element("div", "concept"), esc(site.get("concept")), "Konzepttext")
+        links = "".join(social_link(l) for l in (site.get("links") or []) if safe(l.get("url")))
+        page = fill(page, element("nav", "links"), links, "Links")
+        page = fill(page, element("small", "copy"), f"© {datetime.date.today().year} {esc(name)}", "Copyright")
+        p.write_text(page, encoding="utf-8")
 
     # Impressum und Datenschutz
     for key, title in (("impressum", "Impressum"), ("datenschutz", "Datenschutz")):
@@ -207,14 +245,16 @@ def main():
 
     # robots.txt und sitemap.xml
     if base:
-        (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
+        # Auch offline erlaubt: Google muss die Seite lesen können, um "noindex" zu sehen
+        (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\n" + ("" if offline else f"\nSitemap: {base}sitemap.xml\n"), encoding="utf-8")
+    if base and not offline:
         (OUT / "sitemap.xml").write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             f"  <url><loc>{esc(base)}</loc></url>\n"
             "</urlset>\n", encoding="utf-8")
 
-    print(f"Fertig: {OUT}")
+    print(f"Fertig{' (offline)' if offline else ''}: {OUT}")
 
 
 if __name__ == "__main__":
